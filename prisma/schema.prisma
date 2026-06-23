@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model UserSearchRun {
+  id          String   @id @default(cuid())
+  keyword     String
+  countryCode String
+  platform    String
+  status      String
+  dateMin     String?
+  dateMax     String?
+  totalFound  Int      @default(0)
+  createdAt   DateTime @default(now())
+  ads         Ad[]
+}
+
+model Ad {
+  id                 String        @id @default(cuid())
+  searchRunId        String
+  searchRun          UserSearchRun @relation(fields: [searchRunId], references: [id], onDelete: Cascade)
+  platform           String
+  externalAdId       String
+  advertiserName     String
+  advertiserId       String?
+  advertiserUrl      String?
+  title              String?
+  body               String?
+  creativeType       String?
+  imageUrl           String?
+  videoUrl           String?
+  snapshotUrl        String?
+  landingUrl         String?
+  callToAction       String?
+  firstShownDate     DateTime?
+  lastShownDate      DateTime?
+  status             String
+  countryCode        String
+  publisherPlatforms Json?
+  reach              String?
+  impressions        String?
+  views              String?
+  spend              String?
+  likes              Int?
+  comments           Int?
+  shares             Int?
+  engagementRate     Float?
+  rawData            Json?
+  dataSource         String
+  dataConfidence     String
+  createdAt          DateTime      @default(now())
+
+  @@index([searchRunId])
+  @@index([platform])
+  @@index([status])
+}
